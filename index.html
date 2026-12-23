@@ -307,6 +307,47 @@ body.nonav .bnav,.tv .bnav{display:none}
 .screen{padding-bottom:calc(86px + env(safe-area-inset-bottom,0px))}
 body.nonav .screen{padding-bottom:28px}
 
+/* ---------- Szenen ---------- */
+#scene{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+#scene>*{position:absolute}
+body[data-scene=pub],body[data-scene=arena],body[data-scene=neon],body[data-scene=flights],body[data-scene=board]{background:transparent}
+body[data-scene=pub] #scene,body[data-scene=arena] #scene,body[data-scene=neon] #scene,body[data-scene=flights] #scene,body[data-scene=board] #scene{z-index:-1;background:var(--bg)}
+.sc-wood{inset:0;background:repeating-linear-gradient(90deg,#2a1a10 0 58px,#22150d 58px 60px,#2e1d12 60px 118px,#1f140c 118px 120px),linear-gradient(#000,#000);opacity:.95}
+.sc-wood::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,200,140,.035) 0 2px,transparent 2px 9px)}
+.sc-wallboard{right:-26vmin;top:6vh;width:80vmin;height:80vmin;opacity:.2;filter:saturate(.8) blur(.4px);animation:spinSlow 240s linear infinite}
+.sc-lamp{left:50%;top:-30vh;width:120vw;height:90vh;transform:translateX(-50%);background:radial-gradient(ellipse at 50% 0,rgba(255,196,112,.38),transparent 62%)}
+.sc-vig{inset:0;background:radial-gradient(ellipse at 50% 40%,transparent 40%,rgba(0,0,0,.65))}
+.sc-arena{inset:0;background:radial-gradient(ellipse at 50% 100%,#12306e,#070d24 62%,#03050f)}
+.sc-beams b{position:absolute;top:-10vh;left:50%;width:34vmin;height:130vh;transform-origin:50% 0;background:linear-gradient(rgba(120,170,255,.28),transparent 80%);clip-path:polygon(46% 0,54% 0,100% 100%,0 100%);animation:sweep 9s ease-in-out infinite alternate}
+.sc-beams b:nth-child(1){--a:-38deg;--b:-12deg}.sc-beams b:nth-child(2){--a:-14deg;--b:16deg;animation-delay:-3s}.sc-beams b:nth-child(3){--a:14deg;--b:-16deg;animation-delay:-5s}.sc-beams b:nth-child(4){--a:36deg;--b:10deg;animation-delay:-1.5s}
+.sc-glit{inset:0}.sc-glit i{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;opacity:0;animation:twinkle 3.2s ease-in-out infinite}
+.sc-floor{left:0;right:0;bottom:0;height:22vh;background:linear-gradient(transparent,rgba(30,90,255,.22))}
+.sc-neon{inset:0;width:100%;height:100%}
+.sc-neon .nl{filter:drop-shadow(0 0 5px var(--accent)) drop-shadow(0 0 14px var(--accent));animation:flick 5s infinite}
+.sc-neon .nl2{filter:drop-shadow(0 0 4px var(--fg));animation:flick 7s infinite 1s}
+.sc-flights{inset:0;opacity:.2}
+.sc-flights svg{position:absolute;width:54px;height:auto;transform:rotate(var(--rot));animation:floaty 8s ease-in-out infinite}
+.sc-bigboard{left:50%;top:50%;width:150vmin;height:150vmin;margin:-75vmin 0 0 -75vmin;opacity:.12;animation:spinSlow 180s linear infinite}
+@keyframes spinSlow{to{transform:rotate(360deg)}}
+@keyframes sweep{from{transform:rotate(var(--a))}to{transform:rotate(var(--b))}}
+@keyframes twinkle{0%,100%{opacity:0;transform:scale(.4)}50%{opacity:.9;transform:scale(1.4)}}
+@keyframes flick{0%,100%{opacity:1}46%{opacity:1}48%{opacity:.55}50%{opacity:1}53%{opacity:.7}55%{opacity:1}}
+@keyframes floaty{0%,100%{translate:0 0}50%{translate:0 -14px}}
+/* Scheiben-Designs */
+:root[data-skin=classic]{--bs1:#181818;--bs2:#ecdfc2;--bd:#c8102e;--bt:#0b7f3d;--bdo:#c8102e;--bto:#0b7f3d}
+:root[data-skin=neon]{--bs1:#0b0f26;--bs2:#1b2150;--bd:#ff2bd6;--bt:#00f0ff;--bdo:#ff2bd6;--bto:#00f0ff}
+:root[data-skin=wood]{--bs1:#3a2616;--bs2:#c79a62;--bd:#7a2d1d;--bt:#2f5d34;--bdo:#7a2d1d;--bto:#2f5d34}
+:root[data-skin=ice]{--bs1:#0d3a5c;--bs2:#dff3ff;--bd:#2a7fff;--bt:#7ee0ff;--bdo:#2a7fff;--bto:#7ee0ff}
+:root[data-skin=mono]{--bs1:#101010;--bs2:#e8e8e8;--bd:#6d6d6d;--bt:#b4b4b4;--bdo:#6d6d6d;--bto:#b4b4b4}
+.live .dm .ring{fill:color-mix(in srgb,var(--pc) 22%,transparent);stroke:var(--pc);stroke-width:1.2}
+.live .dm .dartg{filter:drop-shadow(0 2px 2px rgba(0,0,0,.5))}
+.live .dm.new{animation:dmIn .5s cubic-bezier(.2,1.1,.4,1) both}
+@keyframes dmIn{from{opacity:0;translate:14px -34px;scale:1.6}to{opacity:1;translate:0 0;scale:1}}
+#logo svg{filter:drop-shadow(0 4px 10px rgba(0,0,0,.4))}
+
+.avb{border:0;cursor:pointer;font-size:16px}
+.avb:active{transform:scale(.88)}
+
 </style>
 </head>
 <body class="bgfx">
@@ -383,8 +424,9 @@ body.nonav .screen{padding-bottom:28px}
     <div class="themes" id="themes"></div>
     <div class="row"><span>Akzentfarbe</span><div class="sw-row" id="swatches"></div><input type="color" id="c-accent" aria-label="Eigene Akzentfarbe"></div>
     <div class="row"><span>Hintergrund</span><input type="color" id="c-bg" aria-label="Eigene Hintergrundfarbe"></div>
+    <div class="lbl">Szene (Hintergrundbild)</div><div class="seg" id="seg-scene"></div>
+    <div class="lbl">Design der Dartscheibe</div><div class="seg" id="seg-skin"></div>
     <div class="lbl">Schrift der Punktzahlen</div><div class="seg" id="seg-font"></div>
-    <div class="row"><span>Dartscheiben-Muster im Hintergrund</span><button class="sw" id="sw-bgfx" data-a="sw" data-k="bgfx" role="switch"></button></div>
     <button class="ghost" data-a="resettheme">Design zurücksetzen</button>
   </section>
 
@@ -621,6 +663,7 @@ function newGame(o){
     else if(mode==='cricket'){p.marks={};CR.forEach(c=>p.marks[c]=0);p.points=0;}
     else if(mode==='atc'){p.idx=0;}
     else if(mode==='bobs'){p.score=27;p.out=false;}
+    else if(mode==='killer'){p.lives=3;p.killer=false;p.out=false;p.num=0;p.last=0;}
     else if(isDrill(mode)){p.score=mode==='halve'?40:0;p.out=false;p.last=0;}
   });
   if(mode==='finish'){G.target=pickTarget(G.finRange);G.players.forEach(p=>p.score=G.target);}
@@ -629,9 +672,10 @@ function newGame(o){
     G.bot={idx:o.count-1,level:lv.id,sd:lv.sd};
     G.players[o.count-1].name='Bot '+lv.name;
   }
-  G.firstStarter=(o.starter==='rand'&&mode!=='bobs'&&mode!=='finish'&&!isDrill(mode))?rnd(G.players.length):0;
+  G.firstStarter=(o.starter==='rand'&&mode!=='bobs'&&mode!=='finish'&&mode!=='killer'&&!isDrill(mode))?rnd(G.players.length):0;
   G.cur=G.firstStarter;
   startTurn(G);
+  if(mode==='killer') killerAssign(G);
   return G;
 }
 function startTurn(G){
@@ -655,6 +699,7 @@ function closeTurn(G,fill){
     p.last=hits?hits*2*t:-2*t; p.score+=p.last; if(p.score<=0) p.out=true;
     return;
   }
+  if(G.mode==='killer'){p.last=0;return;}
   if(isDrill(G.mode)){
     if(G.mode==='halve'){ if(gain>0){p.score+=gain;p.last=gain;} else {const ns=Math.ceil(p.score/2);p.last=ns-p.score;p.score=ns;} }
     else {p.score+=gain;p.last=gain;}
@@ -684,6 +729,7 @@ function applyDart(G,m,n){
     case 'atc': return dAtc(G,p,m,n);
     case 'bobs': return dBobs(G,p,m,n);
     case 'shanghai': case 'halve': case 'countup': case 'target': return dDrill(G,p,m,n);
+    case 'killer': return dKiller(G,p,m,n);
     default: return dX01(G,p,m,n);
   }
 }
@@ -771,6 +817,7 @@ function advance(G){
     G.legCount++; G.cur=(G.firstStarter+G.legCount)%n;
   } else if(G.mode==='bobs') nextBobs(G);
   else if(isDrill(G.mode)) nextDrill(G);
+  else if(G.mode==='killer') nextKiller(G);
   else if(G.mode==='finish') nextFinish(G);
   else G.cur=(G.cur+1)%n;
   if(G.phase==='done') return;
@@ -917,7 +964,32 @@ function nextDrill(G){
   G.cur=nx;
 }
 
-if(typeof module!=='undefined') module.exports={isDrill,drillText,drillRounds,ORDER,fieldAt,solveHomography,applyH,invert3,checkout,lbl,spk,drank,CR,SEQ,newGame,applyDart,advance,replayTurn,botThrow,botAim,BOT_LEVELS,summarize,aggregate,tourNew,tourNext,tourSet,tourStandings,tourChampion,thrower,bobTarget,pickTarget,startTurn};
+// ================= Killer (2 bis 4 Spieler) =================
+function killerAssign(G){ // jedem Spieler eine eigene Zahl zuweisen (zufällig, verschieden)
+  const pool=Array.from({length:20},(_,i)=>i+1);
+  for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]];}
+  G.players.forEach((p,i)=>{p.num=pool[i];});
+}
+function killerAlive(G){return G.players.filter(q=>!q.out);}
+function dKiller(G,p,m,n){
+  G.turnDarts.push({m,n,v:0}); let ev={kind:'dart'};
+  if(!p.killer){ if(m===2&&n===p.num){p.killer=true;ev={kind:'killer'};} }
+  else if(m===2){
+    const t=G.players.find(q=>!q.out&&q.num===n);
+    if(t){ t.lives--; ev={kind:'hit',target:G.players.indexOf(t),self:t===p}; if(t.lives<=0){t.lives=0;t.out=true;ev.kill=true;} }
+  }
+  const alive=killerAlive(G);
+  if(alive.length<=1){ closeTurn(G,false); G.winner=G.players.indexOf(alive[0]||p); G.phase='done'; G.pending='match'; return {kind:'match'}; }
+  if(p.out||G.turnDarts.length===3){ closeTurn(G,false); G.phase='removal'; ev.turnend=true; if(ev.kind==='dart') ev.kind='turnend'; }
+  return ev;
+}
+function nextKiller(G){
+  const n=G.players.length; let i=G.cur;
+  for(let k=0;k<n;k++){ i=(i+1)%n; if(i===0) G.round++; if(!G.players[i].out) break; }
+  G.cur=i;
+}
+
+if(typeof module!=='undefined') module.exports={killerAlive,isDrill,drillText,drillRounds,ORDER,fieldAt,solveHomography,applyH,invert3,checkout,lbl,spk,drank,CR,SEQ,newGame,applyDart,advance,replayTurn,botThrow,botAim,BOT_LEVELS,summarize,aggregate,tourNew,tourNext,tourSet,tourStandings,tourChampion,thrower,bobTarget,pickTarget,startTurn};
 
 
 // ================= UI-Kern =================
@@ -931,7 +1003,7 @@ const reduced=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').
 const DEF={names:['','','',''],count:2,mode:'x01',start:501,sets:1,legs:3,dIn:false,out:'double',hcpOn:false,hcp:[0,0,0,0],starter:'p1',teams:false,
   atcSkip:false,rounds:10,finRange:'all',
   caller:true,camera:false,camSide2:'auto',lang:'en',voice:'',sfx:true,vib:true,chat:true,bot:false,botLevel:3,
-  theme:{bg:'#0e1311',accent:'#ffb81c'},font:'sans',bgfx:true};
+  theme:{bg:'#0e1311',accent:'#ffb81c'},font:'sans',bgfx:true,scene:'rings',skin:'theme',avs:['','','','']};
 let S=Object.assign({},DEF,load('dart.settings')||{});
 S.theme=Object.assign({},DEF.theme,S.theme||{});
 if(!Array.isArray(S.hcp))S.hcp=[0,0,0,0];
@@ -980,13 +1052,13 @@ function boardSVG(heat,size){
     for(const [r1,r2,m] of rings){
       let fill;
       if(heat) fill=heatFill(heat[m+'-'+n]||0);
-      else fill=(m===1)?(dark?'var(--panel2)':'var(--line)'):(dark?'var(--bad)':'var(--ok)');
+      else fill=(m===1)?(dark?'var(--bs1,var(--panel2))':'var(--bs2,var(--line))'):(dark?'var(--bd,var(--bad))':'var(--bt,var(--ok))');
       s+=`<path d="${arc(r1*R,r2*R,a1,a2)}" style="fill:${fill}" stroke="var(--bg)" stroke-width=".6"/>`;
     }
   }
   const bo=heat?heatFill(heat['1-25']||0):'var(--ok)', bi=heat?heatFill(heat['2-25']||0):'var(--bad)';
-  s+=`<circle cx="110" cy="110" r="${f(15.9*R)}" style="fill:${bo}" stroke="var(--bg)" stroke-width=".6"/>`;
-  s+=`<circle cx="110" cy="110" r="${f(6.35*R)}" style="fill:${bi}" stroke="var(--bg)" stroke-width=".6"/>`;
+  s+=`<circle cx="110" cy="110" r="${f(15.9*R)}" style="fill:${heat?bo:'var(--bto,var(--ok))'}" stroke="var(--bg)" stroke-width=".6"/>`;
+  s+=`<circle cx="110" cy="110" r="${f(6.35*R)}" style="fill:${heat?bi:'var(--bdo,var(--bad))'}" stroke="var(--bg)" stroke-width=".6"/>`;
   if(heat) for(let i=0;i<20;i++){const q=P(105.5,i*18);s+=`<text x="${f(q[0])}" y="${f(q[1])}" fill="var(--dim)" font-size="8" text-anchor="middle" dominant-baseline="central">${ORDER[i]}</text>`;}
   return s+'</svg>';
 }
@@ -1095,6 +1167,8 @@ function banner(text,kind){
 function flash(){document.body.classList.remove('flash');void document.body.offsetWidth;document.body.classList.add('flash');setTimeout(()=>document.body.classList.remove('flash'),750);}
 function shake(){const t=$('#turn');t.classList.remove('shake');void t.offsetWidth;t.classList.add('shake');}
 
+const AVS=['','🎯','🏹','🔥','⚡','🦅','🐺','👑','🚀','🍀','🎩','🐯','💎','🦁','🐲'];
+
 
 // ================= Menü =================
 const MODES=[
@@ -1105,9 +1179,10 @@ const MODES=[
   {id:'shanghai',name:'Shanghai',sub:'7 Runden · Training',note:'Runde 1 bis 7: Nur die Zahl der Runde zählt (Single, Double, Triple mit Wert). Wirfst du in einer Aufnahme Single, Double und Triple derselben Zahl, gewinnst du sofort (Shanghai). Sonst gewinnt die höchste Punktzahl.'},
   {id:'halve',name:'Halve-It',sub:'9 Runden · Training',note:'Ziele: 20, 19, 18, Doppel, 17, 16, 15, Triple, Bull. Treffer zählen, trifft kein Pfeil, wird deine Punktzahl halbiert. Start mit 40 Punkten.'},
   {id:'countup',name:'Count-Up',sub:'8 Runden · Scoring',note:'8 Runden, alle Punkte zählen. Wer am Ende die meisten Punkte hat, gewinnt. Ideal zum Scoring-Training.'},
+  {id:'killer',name:'Killer',sub:'2 bis 4 Spieler · Duell',note:'Jeder hat eine Zahl und 3 Leben. Triff dein eigenes Doppel, dann bist du Killer. Als Killer nimmst du anderen mit deren Doppel ein Leben. Wer zuletzt übrig ist, gewinnt.'},
   {id:'finish',name:'Finish-Training',sub:'Checkouts üben',note:'Die App gibt dir eine Punktzahl vor. Mit 3 Pfeilen musst du sie per Double ausmachen. Wer die meisten Checkouts schafft, gewinnt.'}
 ];
-const MODE_NAME={x01:'X01',cricket:'Cricket',atc:'Around the Clock',bobs:'Bobs 27',finish:'Finish-Training',shanghai:'Shanghai',halve:'Halve-It',countup:'Count-Up',target:'Zielwurf-Training'};
+const MODE_NAME={x01:'X01',cricket:'Cricket',atc:'Around the Clock',bobs:'Bobs 27',finish:'Finish-Training',shanghai:'Shanghai',halve:'Halve-It',countup:'Count-Up',target:'Zielwurf-Training',killer:'Killer'};
 const SCREENS=['menu','game','stats','tour','train','settings'];
 function showScreen(id){
   SCREENS.forEach(s=>$('#'+s).hidden=s!==id);window.scrollTo(0,0);
@@ -1134,7 +1209,7 @@ function renderMenu(){
   const hopts=i=>[-250,-200,-150,-100,-50,0,50,100,150,200,250].map(o=>`<option value="${o}" ${(S.hcp[i]||0)===o?'selected':''}>${Math.max(2,S.start+o)}</option>`).join('');
   let nm=Array.from({length:nHum()},(_,i)=>{
     const ph=teamsOn()?`Team ${i%2?'B':'A'} · Spieler ${Math.floor(i/2)+1}`:`Spieler ${i+1}`;
-    return `<div class="nrow"><span class="av" style="--pc:${PCOL[i]}">${i+1}</span><input type="text" id="nm${i}" maxlength="16" placeholder="${ph}" value="${esc(S.names[i]||'')}" aria-label="Name ${ph}">${hcp?`<select class="hcp" data-i="${i}" aria-label="Startwert">${hopts(i)}</select>`:''}</div>`;}).join('');
+    return `<div class="nrow"><button class="av avb" data-a="avcycle" data-i="${i}" style="--pc:${PCOL[i]}" aria-label="Avatar wählen">${(S.avs&&S.avs[i])||i+1}</button><input type="text" id="nm${i}" maxlength="16" placeholder="${ph}" value="${esc(S.names[i]||'')}" aria-label="Name ${ph}">${hcp?`<select class="hcp" data-i="${i}" aria-label="Startwert">${hopts(i)}</select>`:''}</div>`;}).join('');
   if(botOn()) nm+=`<div class="nrow"><span class="av" style="--pc:${PCOL[S.count-1]}">B</span><span class="botname">Bot ${bl.name}</span></div>`;
   $('#names').innerHTML=nm;
   $('#seg-start').innerHTML=[301,501,701,1001].map(n=>`<button data-a="startscore" data-n="${n}" class="${S.start===n?'on':''}">${n}</button>`).join('');
@@ -1144,7 +1219,7 @@ function renderMenu(){
   $('#v-sets').textContent=S.sets; $('#v-legs').textContent=S.legs; $('#v-rounds').textContent=S.rounds;
   $('#seg-starter').innerHTML=[['p1','Spieler 1'],['rand','Zufall']].map(([v,t])=>`<button data-a="starter" data-v="${v}" class="${S.starter===v?'on':''}">${t}</button>`).join('');
   $('#seg-range').innerHTML=[['low','Leicht (2–40)'],['mid','Mittel (41–100)'],['high','Schwer (101–170)'],['all','Alles']].map(([v,t])=>`<button data-a="range" data-v="${v}" class="${S.finRange===v?'on':''}">${t}</button>`).join('');
-  [['sw-hcp','hcpOn'],['sw-atc','atcSkip'],['sw-caller','caller'],['sw-chat','chat'],['sw-sfx','sfx'],['sw-vib','vib'],['sw-camera','camera'],['sw-bgfx','bgfx']].forEach(([id,k])=>{
+  [['sw-hcp','hcpOn'],['sw-atc','atcSkip'],['sw-caller','caller'],['sw-chat','chat'],['sw-sfx','sfx'],['sw-vib','vib'],['sw-camera','camera'],].forEach(([id,k])=>{
     const el=$('#'+id); el.classList.toggle('on',!!S[k]); el.setAttribute('aria-checked',!!S[k]);});
   $('#seg-lang').innerHTML=[['en','English'],['de','Deutsch']].map(([l,t])=>`<button data-a="lang" data-l="${l}" class="${S.lang===l?'on':''}">${t}</button>`).join('');
   fillVoices();
@@ -1152,11 +1227,12 @@ function renderMenu(){
   $('#swatches').innerHTML=ACCENTS.map(c=>`<button class="dot ${S.theme.accent===c?'on':''}" data-a="accent" data-c="${c}" style="background:${c}" aria-label="Akzentfarbe ${c}"></button>`).join('');
   $('#c-accent').value=S.theme.accent; $('#c-bg').value=S.theme.bg;
   $('#seg-font').innerHTML=Object.keys(FONTS).map(k=>`<button data-a="font" data-v="${k}" class="${S.font===k?'on':''}" style="font-family:${FONTS[k][1]}">${FONTS[k][0]}</button>`).join('');
+  renderSceneMenu();
   const saved=load('dart.game'); $('#resume').hidden=!(saved&&saved.G&&saved.G.phase!=='done');
 }
 function readNames(){for(let i=0;i<nHum();i++){const el=$('#nm'+i);if(el)S.names[i]=el.value;}}
 function gameOpts(){
-  return {mode:S.mode,start:S.start,sets:S.sets,legs:S.legs,dIn:S.dIn,out:S.out,count:S.count,names:S.names.slice(0,S.count),
+  return {mode:S.mode,start:S.start,sets:S.sets,legs:S.legs,dIn:S.dIn,out:S.out,count:S.mode==='killer'?Math.max(2,S.count):S.count,names:S.names.slice(0,S.mode==='killer'?Math.max(2,S.count):S.count),
     hcp:(S.hcpOn&&S.mode==='x01')?S.hcp:null,starter:S.starter,teams:teamsOn(),bot:botOn(),botLevel:S.botLevel,
     atcSkip:S.atcSkip,rounds:S.rounds,finRange:S.finRange};
 }
@@ -1193,6 +1269,7 @@ function announceTurn(kind,legEnd){
     case 'atc': t=L.turnAtc(who,tName(SEQ[Math.min(p.idx,20)])); break;
     case 'bobs': t=L.turnBob(who,tName(bobTarget(G)),p.score); break;
     case 'finish': t=L.turnFin(who,p.score); break;
+    case 'killer': t=S.lang==='de'?`${who}, deine Zahl ist die ${p.num}. ${p.killer?'Du bist Killer.':'Triff dein Doppel.'}`:`${who}, your number is ${p.num}. ${p.killer?'You are a killer.':'Hit your double.'}`; break;
     case 'shanghai': case 'halve': case 'countup': case 'target': t=S.lang==='de'?`${who}, Runde ${G.round}. ${G.mode==='countup'?'Alles zählt':'Ziel: '+drillText(G)}. ${p.score} Punkte.`:`${who}, round ${G.round}. ${G.mode==='countup'?'Everything counts':'Target: '+drillText(G).replace('Beliebiges Doppel','any double').replace('Beliebiges Triple','any treble')}. ${p.score} points.`; break;
     default: {
       const r=(G.out==='double'&&p.in!==false)?checkout(p.score,3):null;
@@ -1219,6 +1296,8 @@ function winFx(kind,nm){
 function onEvent(ev,p){
   const L=tx(), tot=G.turnDarts.reduce((s,d)=>s+d.v,0), nm=p.members?thrower(G):p.name;
   switch(ev.kind){
+    case 'killer': say(S.lang==='de'?'Killer!':'Killer!'); sfx('ton'); banner('KILLER','good'); vib(80); break;
+    case 'hit': say(ev.kill?(S.lang==='de'?'Ausgeschieden!':'Eliminated!'):(S.lang==='de'?'Treffer!':'Hit!')); sfx(ev.kill?'bust':'ton'); banner(ev.kill?'RAUS':'LEBEN WEG',ev.kill?'bad':''); vib([50,30,50]); if(ev.kill) shake(); break;
     case 'bust':
       say(L.bust); sfx('bust'); vib([80,50,80]); banner('BUST','bad'); shake(); chat('bust',.8);
       if(G.mode==='finish') say(L.miss);
@@ -1306,6 +1385,7 @@ function infoLine(){
     case 'atc': return 'Ziel: '+(p.idx>=21?'fertig':SEQ[p.idx]===25?'Bull':SEQ[p.idx])+(G.atcSkip?' · Double = 2 Felder, Triple = 3':'');
     case 'bobs': return `Runde ${Math.min(G.round,21)} von 21 · Ziel: ${G.round<=20?'Doppel '+G.round:'Doppel-Bull'}`;
     case 'finish': return `Runde ${G.round} von ${G.rounds} · Checkout: ${G.target}`;
+    case 'killer': return `Runde ${G.round} · Killer: erst dein Doppel, dann fremde Doppel`;
     case 'shanghai': case 'halve': case 'countup': case 'target': return `Runde ${Math.min(G.round,drillRounds(G))} von ${drillRounds(G)} · ${G.mode==='countup'?'Alles zählt':'Ziel: '+drillText(G)}`;
     default: return (G.dIn&&p.in===false)?'Double-In nötig: erst ein Double wirft dich ein.':'';
   }
@@ -1313,7 +1393,7 @@ function infoLine(){
 function legsText(p){return (G.setsToWin>1?'Sets '+p.sets+' · ':'')+'Legs '+p.legs;}
 function cardHTML(p,i){
   const cur=i===G.cur&&G.phase!=='done', m=G.mode;
-  const ini=esc((p.name.replace(/^Bot /,'B')[0]||'?').toUpperCase());
+  const ini=(S.avs&&S.avs[i]&&!p.bot)?S.avs[i]:esc((p.name.replace(/^Bot /,'B')[0]||'?').toUpperCase());
   let lg='',main='',co='',meta='',extra='',cls='';
   if(m==='x01'){
     lg=legsText(p); main=p.score;
@@ -1327,6 +1407,8 @@ function cardHTML(p,i){
     meta=`${Math.min(p.idx,21)} von 21 · Letzte +${p.last}`; extra=`<div class="bar"><i style="width:${Math.min(100,p.idx/21*100)}%"></i></div>`;
   } else if(m==='bobs'){
     main=p.score; co=p.out?'Raus':''; meta=`Letzte ${p.last>0?'+':''}${p.last}`; if(p.out) cls='out';
+  } else if(m==='killer'){
+    main=p.lives>0?'♥'.repeat(p.lives):'✖'; co=p.out?'Raus':(p.killer?'KILLER':'Doppel '+p.num+' → Killer'); meta='Zahl '+p.num; if(p.out) cls='out';
   } else if(isDrill(m)){
     main=p.score; meta=m==='target'?`Quote ${p.darts?Math.round(p.score/p.darts*100):0} % · ${p.darts} Pfeile`:`Letzte ${p.last>0?'+':''}${p.last}`; if(m==='target') lg='Treffer';
   } else if(m==='finish'){
@@ -1387,6 +1469,7 @@ function doneTable(){
     case 'atc': return head(['','Ziele'])+P.map(p=>row([esc(p.name),Math.min(p.idx,21)+' / 21'])).join('');
     case 'bobs': return head(['','Score'])+P.map(p=>row([esc(p.name),p.score+(p.out?' (raus)':'')])).join('');
     case 'shanghai': case 'halve': case 'countup': return head(['',G.mode==='target'?'Treffer':'Punkte'])+P.map(p=>row([esc(p.name),p.score+(G.mode==='target'&&p.darts?' ('+Math.round(p.score/p.darts*100)+' %)':'')])).join('');
+    case 'killer': return head(['','Zahl','Leben'])+P.map(p=>row([esc(p.name),p.num,p.lives])).join('');
     case 'finish': return head(['','Treffer'])+P.map(p=>row([esc(p.name),p.legs+' / '+G.rounds])).join('');
     default: return head(['','Sets','Legs','Ø'])+P.map(p=>row([esc(p.name),p.sets,p.legs,p.darts?(p.points/p.darts*3).toFixed(1):'–'])).join('');
   }
@@ -1440,7 +1523,7 @@ function liveRender(){
   ds.forEach((d,i)=>{
     const p=camPos[i]||fieldCenter(d.m,d.n), jx=camPos[i]?0:((i*7)%5-2), jy=camPos[i]?0:((i*3)%5-2);
     const x=110+(p[0]+jx)*LIVE_R,y=110+(p[1]+jy)*LIVE_R,isNew=i>=liveN;
-    mk+=`<g class="dm ${isNew?'new':''}" style="--pc:${pcol(G.cur)}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><circle r="9" class="ring"/><circle r="3.2" class="dot"/><text y="-8" class="lb">${i+1}</text></g>`;
+    mk+=`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><g class="dm ${isNew?'new':''}" style="--pc:${pcol(G.cur)}"><circle r="7" class="ring"/><g transform="rotate(${[-18,10,24][i%3]}) scale(.95)">${dartSVG(pcol(G.cur))}</g><text x="11" y="-9" class="lb">${i+1}</text></g></g>`;
   });
   liveN=ds.length;
   el.innerHTML=boardSVG(null,sz).replace(/<\/svg>$/,mk+'</svg>');
@@ -1465,13 +1548,65 @@ function tweenScores(prev){
   };
 })();
 
+// ---------- Szenen (Hintergrundbilder), Scheiben-Designs, Dart-Grafik ----------
+const SCENES={
+  none:['Aus',''],
+  rings:['Ringe','rings'],
+  pub:['Kneipe','pub'],
+  arena:['Arena','arena'],
+  neon:['Neon','neon'],
+  flights:['Flights','flights'],
+  board:['Scheibe','board']
+};
+const SKINS={
+  theme:['Thema',''],
+  classic:['Klassisch','classic'],
+  neon:['Neon','neon'],
+  wood:['Holz','wood'],
+  ice:['Eis','ice'],
+  mono:['Mono','mono']
+};
+function dartSVG(col,w){ // eine Dart-Zeichnung, Spitze bei (0,0), zeigt nach unten
+  return `<g class="dartg"><path d="M0 0L-1.5 -9L1.5 -9Z" fill="#d7dde2"/><rect x="-2.6" y="-24" width="5.2" height="15" rx="2" fill="#8d98a3"/><g stroke="#5d6770" stroke-width=".5">${[-20,-17,-14,-11].map(y=>`<path d="M-2.6 ${y}H2.6"/>`).join('')}</g><rect x="-1" y="-33" width="2" height="9" fill="#2c3238"/><path d="M0 -42L-8 -31L-1 -29.5L0 -33L1 -29.5L8 -31Z" fill="${col}" stroke="rgba(0,0,0,.35)" stroke-width=".5"/><path d="M0 -42L-1 -29.5L0 -33Z" fill="rgba(255,255,255,.25)"/></g>`;
+}
+function sceneHTML(k){
+  const dots=n=>Array.from({length:n},(_,i)=>`<i style="left:${(i*37+11)%100}%;top:${(i*53+7)%100}%;animation-delay:${(i%7)*.45}s"></i>`).join('');
+  const bigBoard=(cls)=>{const sv=boardSVG(null,600).replace('width="600" height="600"','width="100%" height="100%"');return `<div class="${cls}">${sv}</div>`;};
+  switch(k){
+    case 'pub': return `<div class="sc-wood"></div>${bigBoard('sc-wallboard')}<div class="sc-lamp"></div><div class="sc-vig"></div>`;
+    case 'arena': return `<div class="sc-arena"></div><div class="sc-beams"><b></b><b></b><b></b><b></b></div><div class="sc-glit">${dots(36)}</div><div class="sc-floor"></div>`;
+    case 'neon': return `<svg class="sc-neon" viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice"><g fill="none" stroke="var(--accent)" stroke-width="3" stroke-linecap="round" class="nl"><circle cx="330" cy="140" r="100"/><circle cx="330" cy="140" r="62"/><circle cx="330" cy="140" r="14"/><path d="M330 40V240M230 140H430M259 69L401 211M401 69L259 211"/></g><g class="nl2" fill="none" stroke="var(--fg)" stroke-opacity=".7" stroke-width="2.4" stroke-linecap="round"><path d="M40 640L130 560M120 548L142 572M96 592L118 616"/><path d="M60 720L150 640M140 628L162 652M116 672L138 696"/></g></svg><div class="sc-vig"></div>`;
+    case 'flights': return `<div class="sc-flights">${Array.from({length:14},(_,i)=>`<svg viewBox="-12 -46 24 52" style="left:${(i*29+5)%92}%;top:${(i*41+3)%90}%;animation-delay:${-(i%6)*1.3}s;--rot:${(i*47)%360}deg">${dartSVG(['#e63946','#2a9d8f','#f4a261','#457b9d','#e9c46a'][i%5])}</svg>`).join('')}</div>`;
+    case 'board': return bigBoard('sc-bigboard');
+    default: return '';
+  }
+}
+function applyScene(){
+  let el=$('#scene'); if(!el){ el=document.createElement('div'); el.id='scene'; document.body.prepend(el); }
+  const k=SCENES[S.scene]?S.scene:'none';
+  if(el.dataset.k!==k){ el.dataset.k=k; el.innerHTML=(k==='none'||k==='rings')?'':sceneHTML(k); }
+  document.body.dataset.scene=k;
+  document.body.classList.toggle('bgfx',k==='rings'||(k==='none'&&!!S.bgfx&&S.scene===undefined));
+  document.documentElement.dataset.skin=SKINS[S.skin]?SKINS[S.skin][1]:'';
+}
+(function(){
+  const a0=applyTheme;
+  applyTheme=function(){ a0(); applyScene(); };
+})();
+function renderSceneMenu(){
+  const a=$('#seg-scene'),b=$('#seg-skin'); if(!a||!b) return;
+  a.innerHTML=Object.keys(SCENES).map(k=>`<button data-a="scene" data-v="${k}" class="${(S.scene||'rings')===k?'on':''}">${SCENES[k][0]}</button>`).join('');
+  b.innerHTML=Object.keys(SKINS).map(k=>`<button data-a="skin" data-v="${k}" class="${(S.skin||'theme')===k?'on':''}">${SKINS[k][0]}</button>`).join('');
+}
+
 
 // ================= Statistik =================
 let stSel='', stClear=false;
-const MODE_SHORT={x01:'X01',cricket:'Cricket',atc:'Around the Clock',bobs:'Bobs 27',finish:'Finish-Training',shanghai:'Shanghai',halve:'Halve-It',countup:'Count-Up',target:'Zielwurf'};
+const MODE_SHORT={x01:'X01',cricket:'Cricket',atc:'Around the Clock',bobs:'Bobs 27',finish:'Finish-Training',shanghai:'Shanghai',halve:'Halve-It',countup:'Count-Up',target:'Zielwurf',killer:'Killer'};
 function openStats(){stClear=false;showScreen('stats');renderStats();}
 function histScore(h,p){
   if(h.mode==='x01'||h.mode==='cricket'||h.mode==='atc') return h.sets>1?p.sets:p.legs;
+  if(h.mode==='killer') return p.lives;
   if(h.mode==='bobs'||h.mode==='shanghai'||h.mode==='halve'||h.mode==='countup'||h.mode==='target') return p.score;
   return p.legs;
 }
@@ -2196,6 +2331,8 @@ document.addEventListener('click',e=>{
     case 'inout': chg(()=>{if(d.k==='dIn')S.dIn=d.v==='double';else S.out=d.v;}); break;
     case 'starter': chg(()=>{S.starter=d.v;}); break;
     case 'range': chg(()=>{S.finRange=d.v;}); break;
+    case 'scene': chg(()=>{S.scene=d.v;applyTheme();}); break;
+    case 'skin': chg(()=>{S.skin=d.v;applyTheme();renderMenu();}); break;
     case 'font': chg(()=>{S.font=d.v;applyTheme();}); break;
     case 'step': chg(()=>{const k=d.k,lim={sets:[1,9],legs:[1,11],rounds:[5,20]}[k];S[k]=Math.min(lim[1],Math.max(lim[0],S[k]+(+d.d)));}); break;
     case 'sw': chg(()=>{S[d.k]=!S[d.k];if(d.k==='bgfx')applyTheme();}); break;
@@ -2259,6 +2396,7 @@ document.addEventListener('click',e=>{
     case 'net-join': netStartJoin($('#net-code').value); break;
     case 'net-go': netHostGo(); break;
     case 'net-leave': netLeave(); break;
+    case 'avcycle': { const i=+d.i; S.avs=S.avs||['','','','']; S.avs[i]=AVS[(AVS.indexOf(S.avs[i]||'')+1)%AVS.length]; chg(()=>{}); renderMenu(); break; }
     case 'fix': camFix(+d.m,+d.n); break;
     case 'rv': Cam.showRv=!Cam.showRv; $('#rv').hidden=!Cam.showRv; break;
     case 'ref': takeRef(); break;
